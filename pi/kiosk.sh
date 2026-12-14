@@ -27,5 +27,5 @@ else
   BROWSER="$(command -v chromium || command -v chromium-browser)"
   exec "$BROWSER" --kiosk --noerrdialogs --disable-infobars --incognito --no-first-run \
     --password-store=basic --allow-file-access-from-files --autoplay-policy=no-user-gesture-required \
-    "file://$DIR/static/loading.html"
+    "file://$DIR/static/loading.html?rot=$(python3 -c "import json;print(json.load(open('$DIR/config.json')).get('rotate',90))" 2>/dev/null)"
 fi

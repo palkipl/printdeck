@@ -7,6 +7,16 @@
 <link rel="manifest" href="/static/manifest.json">
 <link rel="icon" href="/static/icon.svg">
 <meta name="theme-color" content="#07090d">
+<script>
+  // Rotation: the Pi screen stays landscape, so the page draws itself turned
+  // (rot=90 clockwise / 270 counter-clockwise) when the screen is mounted upright.
+  (function(){
+    var r = parseInt(new URLSearchParams(location.search).get("rot") || "0", 10);
+    var h = document.documentElement, land = innerWidth > innerHeight;
+    if ((r === 90 || r === 270) && land) h.classList.add("rot" + r, "portrait");
+    else if (!land) h.classList.add("portrait");
+  })();
+</script>
 <style>
   :root{
     --bg:#07090d; --panel:#10141c; --panel2:#171c27; --line:#222a39;
@@ -152,22 +162,27 @@
   .hidden{display:none!important}
 
   /* ---------- portrait screens (e.g. the Tempo display) ---------- */
-  @media (orientation: portrait){
-    body{padding:1.6vmin 2vmin;gap:1.6vmin}
-    .k2body{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) auto;padding:0 2vmin 2vmin}
-    .k2body .bigprev{border-radius:1.4vmin}
-    .ring{width:22vmin;height:22vmin}
-    .ring .val b{font-size:5.4vmin}
-    .fname{font-size:3vmin}
-    .kv .v{font-size:3vmin} .kv .l{font-size:1.7vmin}
-    .strip{grid-template-columns:1fr 1fr;column-gap:2vmin;row-gap:1.6vmin;
+  /* portrait layout: upright screen, or drawn rotated */
+  html.portrait body{padding:1.6vmin 2vmin;gap:1.6vmin}
+  html.portrait .k2body{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) auto;padding:0 2vmin 2vmin}
+  html.portrait .k2body .bigprev{border-radius:1.4vmin}
+  html.portrait .ring{width:22vmin;height:22vmin}
+  html.portrait .ring .val b{font-size:5.4vmin}
+  html.portrait .fname{font-size:3vmin}
+  html.portrait .kv .v{font-size:3vmin}
+  html.portrait .kv .l{font-size:1.7vmin}
+  html.portrait .strip{grid-template-columns:1fr 1fr;column-gap:2vmin;row-gap:1.6vmin;
       grid-template-areas:"temp temp" "fil fil" "fans speed"}
-    .temp .cur{font-size:4vmin}
-    .g-fans .fanico{width:10vmin;height:10vmin}
-    .spool .disc{width:7vmin;height:7vmin}
-    .spool .ty{font-size:2.2vmin} .spool .id{font-size:1.8vmin}
-    .group h4{font-size:1.8vmin}
-  }
+  html.portrait .temp .cur{font-size:4vmin}
+  html.portrait .g-fans .fanico{width:10vmin;height:10vmin}
+  html.portrait .spool .disc{width:7vmin;height:7vmin}
+  html.portrait .spool .ty{font-size:2.2vmin}
+  html.portrait .spool .id{font-size:1.8vmin}
+  html.portrait .group h4{font-size:1.8vmin}
+  /* drawn-rotated mode (see script in <head>) */
+  html.rot90 body, html.rot270 body{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0}
+  html.rot90 body{transform:translateX(100vw) rotate(90deg)}
+  html.rot270 body{transform:translateY(100vh) rotate(-90deg)}
 </style>
 </head>
 <body>

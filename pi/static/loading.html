@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>PrintDeck · Loading</title>
+<script>
+  // Rotation: the Pi screen stays landscape, so the page draws itself turned
+  // (rot=90 clockwise / 270 counter-clockwise) when the screen is mounted upright.
+  (function(){
+    var r = parseInt(new URLSearchParams(location.search).get("rot") || "0", 10);
+    var h = document.documentElement, land = innerWidth > innerHeight;
+    if ((r === 90 || r === 270) && land) h.classList.add("rot" + r, "portrait");
+    else if (!land) h.classList.add("portrait");
+  })();
+</script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;cursor:none!important}
   html,body{height:100%;background:#07090d;overflow:hidden}
@@ -16,19 +26,23 @@
     background:linear-gradient(90deg,#1aa37a,#7ff0c8);animation:slide 1.3s ease-in-out infinite alternate}
   @keyframes slide{to{left:65%}}
   body.out .stage{opacity:0;transition:opacity .35s}
-  /* portrait screens: same picture as the portrait wallpaper and boot splash */
-  @media (orientation: portrait){
-    .stage{width:min(100vw, calc(100vh * 9 / 16));aspect-ratio:9/16;
-      background-image:url("../branding/wallpaper_portrait.png")}
-    .track{top:67.71%;width:37.04%;height:.521%}
-  }
+  /* portrait: upright screen, or drawn rotated */
+  html.portrait .stage{width:min(100vw, calc(100vh * 9 / 16));aspect-ratio:9/16;
+    background-image:url("../branding/wallpaper_portrait.png")}
+  html.portrait .track{top:67.71%;width:37.04%;height:.521%}
+  html.rot90 .stage, html.rot270 .stage{width:min(100vh, calc(100vw * 9 / 16))}
+  /* drawn-rotated mode (see script in <head>) */
+  html.rot90 body, html.rot270 body{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0}
+  html.rot90 body{transform:translateX(100vw) rotate(90deg)}
+  html.rot270 body{transform:translateY(100vh) rotate(-90deg)}
 </style>
 </head>
 <body>
   <div class="stage"><div class="track"><div class="seg"></div></div></div>
 <script>
   // Opened from disk at boot; jumps to the dashboard as soon as the server answers.
-  const DASH = "http://localhost:5000/?kiosk=1";
+  const ROT = new URLSearchParams(location.search).get("rot");
+  const DASH = "http://localhost:5000/?kiosk=1" + (ROT ? "&rot=" + ROT : "");
   async function check(){
     try {
       await fetch("http://localhost:5000/api/state", {mode: "no-cors", cache: "no-store"});

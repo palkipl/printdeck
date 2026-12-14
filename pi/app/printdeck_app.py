@@ -17,7 +17,6 @@ from gi.repository import Gdk, GLib, Gtk, WebKit2  # noqa: E402
 GLib.set_prgname("printdeck")   # taskbar/menu icon matching (StartupWMClass=printdeck)
 
 DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOADING = "file://" + os.path.join(DIR, "static", "loading.html")
 def _rotate():
     try:
         import json
@@ -25,8 +24,11 @@ def _rotate():
             return int(json.load(f).get("rotate", 90))
     except Exception:
         return 90
+ROT = _rotate()
+# The screen itself stays landscape; pages and background are drawn already turned.
 WALLPAPER = os.path.join(DIR, "branding",
-                         "wallpaper_portrait.png" if _rotate() in (90, 270) else "wallpaper.png")
+                         {90: "wallpaper_r90.png", 270: "wallpaper_r270.png"}.get(ROT, "wallpaper.png"))
+LOADING = "file://" + os.path.join(DIR, "static", "loading.html") + "?rot=%d" % ROT
 # Hides the mouse in every page and frame (camera player included)
 HIDE_CURSOR = WebKit2.UserStyleSheet(
     "*, *:hover { cursor: none !important; }",
