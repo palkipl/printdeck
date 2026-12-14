@@ -18,7 +18,15 @@ GLib.set_prgname("printdeck")   # taskbar/menu icon matching (StartupWMClass=pri
 
 DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOADING = "file://" + os.path.join(DIR, "static", "loading.html")
-WALLPAPER = os.path.join(DIR, "branding", "wallpaper.png")
+def _rotate():
+    try:
+        import json
+        with open(os.path.join(DIR, "config.json")) as f:
+            return int(json.load(f).get("rotate", 90))
+    except Exception:
+        return 90
+WALLPAPER = os.path.join(DIR, "branding",
+                         "wallpaper_portrait.png" if _rotate() in (90, 270) else "wallpaper.png")
 # Hides the mouse in every page and frame (camera player included)
 HIDE_CURSOR = WebKit2.UserStyleSheet(
     "*, *:hover { cursor: none !important; }",

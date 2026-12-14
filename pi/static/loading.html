@@ -16,6 +16,12 @@
     background:linear-gradient(90deg,#1aa37a,#7ff0c8);animation:slide 1.3s ease-in-out infinite alternate}
   @keyframes slide{to{left:65%}}
   body.out .stage{opacity:0;transition:opacity .35s}
+  /* portrait screens: same picture as the portrait wallpaper and boot splash */
+  @media (orientation: portrait){
+    .stage{width:min(100vw, calc(100vh * 9 / 16));aspect-ratio:9/16;
+      background-image:url("../branding/wallpaper_portrait.png")}
+    .track{top:67.71%;width:37.04%;height:.521%}
+  }
 </style>
 </head>
 <body>

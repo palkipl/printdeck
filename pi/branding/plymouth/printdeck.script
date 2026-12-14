@@ -1,35 +1,56 @@
-// PrintDeck boot screen - identical to the desktop wallpaper and the app's loading
-// page (same picture, same bar, same place), so boot looks like one continuous screen.
+// PrintDeck boot screen - identical to the desktop wallpaper and the app's loading page.
+// ROT is filled in by install.sh from "rotate" in config.json (0, 90 or 270).
+// For 90/270 the screen is still landscape this early in boot, so the portrait
+// design is drawn pre-rotated and the bar slides along the long side.
+rot = __ROT__;
 Window.SetBackgroundTopColor(0.027, 0.035, 0.051);
 Window.SetBackgroundBottomColor(0.027, 0.035, 0.051);
-
 W = Window.GetWidth();  H = Window.GetHeight();
 X0 = Window.GetX();     Y0 = Window.GetY();
 
-// 16:9 picture, "fit" to the screen like swaybg -m fit / CSS contain
-stageW = W; stageH = W * 9 / 16;
-if (stageH > H) { stageH = H; stageW = H * 16 / 9; }
-stageX = X0 + (W - stageW) / 2;
-stageY = Y0 + (H - stageH) / 2;
-
-bg = Image("wallpaper.png").Scale(Math.Int(stageW), Math.Int(stageH));
-bgs = Sprite(bg); bgs.SetPosition(stageX, stageY, 1);
-
-// loading bar: 19% wide, at 71% down, same as loading.html
-barW = Math.Int(stageW * 0.19);
-barH = Math.Int(stageH * 0.0075); if (barH < 5) barH = 5;
-barX = stageX + (stageW - barW) / 2;
-barY = stageY + stageH * 0.71;
-track = Sprite(Image("track.png").Scale(barW, barH)); track.SetPosition(barX, barY, 2);
-segW = Math.Int(barW * 0.35);
-seg = Sprite(Image("seg.png").Scale(segW, barH)); seg.SetPosition(barX, barY, 3);
-range = barW - segW;
+if (rot == 0) {
+  // ---- landscape: 16:9 picture, fit to screen ----
+  sW = W; sH = W * 9 / 16;
+  if (sH > H) { sH = H; sW = H * 16 / 9; }
+  sX = X0 + (W - sW) / 2;  sY = Y0 + (H - sH) / 2;
+  bg = Sprite(Image("wallpaper.png").Scale(Math.Int(sW), Math.Int(sH))); bg.SetPosition(sX, sY, 1);
+  bw = Math.Int(sW * 0.19); bh = Math.Int(sH * 0.0075); if (bh < 5) bh = 5;
+  bx = sX + (sW - bw) / 2;  by = sY + sH * 0.71;
+  segW = Math.Int(bw * 0.35);
+  track = Sprite(Image("track.png").Scale(bw, bh)); track.SetPosition(bx, by, 2);
+  seg = Sprite(Image("seg.png").Scale(segW, bh));   seg.SetPosition(bx, by, 3);
+  vertical = 0; start = bx; dir = 1;
+} else {
+  // ---- portrait: viewer sees an H-wide, W-tall screen ----
+  VW = H; VH = W;
+  sW = VW; sH = VW * 16 / 9;
+  if (sH > VH) { sH = VH; sW = VH * 9 / 16; }
+  sX = (VW - sW) / 2;  sY = (VH - sH) / 2;                 // viewer coordinates
+  bw = Math.Int(sW * 0.3704); bh = Math.Int(sH * 0.00521); if (bh < 5) bh = 5;
+  bx = sX + (sW - bw) / 2;  by = sY + sH * 0.6771;
+  segW = Math.Int(bw * 0.35);
+  if (rot == 90) {          // content turned clockwise: viewer (u,v) -> screen (W - v, u)
+    bg = Sprite(Image("wall_r90.png").Scale(Math.Int(sH), Math.Int(sW)));
+    bg.SetPosition(X0 + W - sY - sH, Y0 + sX, 1);
+    tx = X0 + W - by - bh;  start = Y0 + bx;  dir = 1;
+  } else {                  // 270, counter-clockwise: viewer (u,v) -> screen (v, H - u)
+    bg = Sprite(Image("wall_r270.png").Scale(Math.Int(sH), Math.Int(sW)));
+    bg.SetPosition(X0 + sY, Y0 + H - sX - sW, 1);
+    tx = X0 + by;  start = Y0 + H - bx - segW;  dir = -1;
+  }
+  track = Sprite(Image("track_v.png").Scale(bh, bw));
+  if (rot == 90) track.SetPosition(tx, Y0 + bx, 2); else track.SetPosition(tx, Y0 + H - bx - bw, 2);
+  seg = Sprite(Image("seg_v.png").Scale(bh, segW)); seg.SetPosition(tx, start, 3);
+  vertical = 1;
+}
+range = bw - segW;
 
 t = 0;
 fun refresh_callback() {
-  t = t + 0.05;                               // ~1.3 s each way, like the loading page
+  t = t + 0.05;
   pos = (1 - Math.Cos(t)) / 2;
-  seg.SetX(barX + range * pos);
+  if (vertical) seg.SetY(start + dir * range * pos);
+  else seg.SetX(start + range * pos);
 }
 Plymouth.SetRefreshFunction(refresh_callback);
 fun message_callback(text) { }

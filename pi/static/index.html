@@ -18,145 +18,162 @@
   html,body{height:100%;background:var(--bg);color:var(--text);
     font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
   body.kiosk,body.kiosk *{cursor:none!important}
-  body{display:grid;grid-template-rows:auto 1fr auto;height:100vh;padding:1.4vh 1.2vw;gap:1.2vh;
+  body{display:grid;grid-template-rows:auto 1fr auto;height:100vh;padding:1.4vmin 1.2vw;gap:1.2vmin;
     animation:fadein .5s ease-out both}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .num{font-variant-numeric:tabular-nums}
 
   /* ---------- top bar ---------- */
   .top{display:flex;align-items:center;gap:1.2vw}
-  .logo{font-weight:800;font-size:2.5vh;letter-spacing:-.02em}
+  .logo{font-weight:800;font-size:2.5vmin;letter-spacing:-.02em}
   .logo b{color:var(--k2)}
-  .chip{font-size:1.5vh;font-weight:600;padding:.45vh .9vw;border-radius:99px;background:var(--panel2);
+  .chip{font-size:1.5vmin;font-weight:600;padding:.45vmin .9vw;border-radius:99px;background:var(--panel2);
     color:var(--dim);display:inline-flex;align-items:center;gap:.5vw;white-space:nowrap}
-  .chip i{width:.9vh;height:.9vh;border-radius:50%;background:currentColor;display:block}
+  .chip i{width:.9vmin;height:.9vmin;border-radius:50%;background:currentColor;display:block}
   .chip.ok{color:var(--k2)} .chip.warn{color:var(--warn)} .chip.bad{color:var(--bad)} .chip.omni{color:var(--omni)}
   .spacer{flex:1}
-  .clock{font-size:2.6vh;font-weight:700} .date{font-size:1.5vh;color:var(--dim);text-align:right}
+  .clock{font-size:2.6vmin;font-weight:700} .date{font-size:1.5vmin;color:var(--dim);text-align:right}
 
   /* ---------- main grid ---------- */
-  main{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;min-height:0}
-  .k2body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1vw;padding:0 1vw 1.2vh 0}
+  main{display:grid;grid-template-columns:1fr;gap:1.2vw;min-height:0}
+  .k2body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1vw;padding:0 1vw 1.2vmin 0}
   .k2body .job{padding:0}
-  .k2body .bigprev{border-radius:0 1.2vh 1.2vh 0}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:1.6vh;min-height:0;overflow:hidden;
+  .k2body .bigprev{border-radius:0 1.2vmin 1.2vmin 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:1.6vmin;min-height:0;overflow:hidden;
     display:flex;flex-direction:column}
-  .ptitle{display:flex;align-items:center;justify-content:space-between;padding:1vh 1vw;font-size:1.6vh;
+  .ptitle{display:flex;align-items:center;justify-content:space-between;padding:1vmin 1vw;font-size:1.6vmin;
     color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-  .ptitle strong{color:var(--text);text-transform:none;letter-spacing:0;font-size:1.9vh}
+  .ptitle strong{color:var(--text);text-transform:none;letter-spacing:0;font-size:1.9vmin}
 
   .cam{position:relative;flex:1;background:#000;min-height:0}
   .cam iframe,.cam img,.cam video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
   .cam .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--dim);font-size:1.8vh;text-align:center;padding:2vh}
-  .cam .badge{position:absolute;left:1vw;top:1.2vh;z-index:2;background:#000a;backdrop-filter:blur(6px);
-    padding:.5vh .8vw;border-radius:99px;font-size:1.4vh;font-weight:700;display:flex;gap:.5vw;align-items:center}
-  .cam .badge i{width:.9vh;height:.9vh;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}
+    color:var(--dim);font-size:1.8vmin;text-align:center;padding:2vmin}
+  .cam .badge{position:absolute;left:1vw;top:1.2vmin;z-index:2;background:#000a;backdrop-filter:blur(6px);
+    padding:.5vmin .8vw;border-radius:99px;font-size:1.4vmin;font-weight:700;display:flex;gap:.5vw;align-items:center}
+  .cam .badge i{width:.9vmin;height:.9vmin;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}
   @keyframes pulse{50%{opacity:.25}}
 
   /* ---------- job panel ---------- */
-  .job{padding:0 1vw 1.2vh;display:flex;flex-direction:column;gap:1.2vh;flex:1;min-height:0}
+  .job{padding:0 1vw 1.2vmin;display:flex;flex-direction:column;gap:1.2vmin;flex:1;min-height:0}
   .hero{display:grid;grid-template-columns:auto 1fr;gap:1vw;align-items:center}
-  .ring{position:relative;width:17vh;height:17vh}
+  .ring{position:relative;width:17vmin;height:17vmin}
   .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
   .ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ring .val b{font-size:4.2vh;font-weight:800;line-height:1}
-  .ring .val span{font-size:1.4vh;color:var(--dim);margin-top:.4vh}
+  .ring .val b{font-size:4.2vmin;font-weight:800;line-height:1}
+  .ring .val span{font-size:1.4vmin;color:var(--dim);margin-top:.4vmin}
   .bigprev{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 50% 45%,#1d2534,#0b0e14 70%);position:relative}
-  .bigprev img{width:86%;height:86%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2vh 3vh #0009)}
-  .bigprev span{font-size:2vh;color:var(--faint)}
-  .bigprev .idle-ico{font-size:5vh;font-weight:800;color:var(--faint);letter-spacing:.15em;text-transform:uppercase}
+  .bigprev img{width:86%;height:86%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2vmin 3vmin #0009)}
+  .bigprev span{font-size:2vmin;color:var(--faint)}
+  .bigprev .idle-ico{font-size:5vmin;font-weight:800;color:var(--faint);letter-spacing:.15em;text-transform:uppercase}
   .herotxt{min-width:0}
-  .thumb{width:100%;aspect-ratio:1;max-height:17vh;border-radius:1.2vh;overflow:hidden;
+  .thumb{width:100%;aspect-ratio:1;max-height:17vmin;border-radius:1.2vmin;overflow:hidden;
     background:radial-gradient(circle at 50% 40%,#1d2534,#0d1118);display:flex;align-items:center;justify-content:center}
   .thumb img{width:100%;height:100%;object-fit:contain}
-  .thumb span{font-size:1.4vh;color:var(--faint)}
-  .thumb .idle-ico{font-size:2.4vh;font-weight:800;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
-  .fname{font-size:2vh;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;
+  .thumb span{font-size:1.4vmin;color:var(--faint)}
+  .thumb .idle-ico{font-size:2.4vmin;font-weight:800;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+  .fname{font-size:2vmin;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;
     -webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
-  .kv{display:grid;grid-template-columns:1fr 1fr;gap:.8vh .8vw}
-  .kv div{background:var(--panel2);border-radius:1vh;padding:.8vh .8vw;min-width:0}
-  .kv .l{font-size:1.3vh;color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
-  .kv .v{font-size:2.1vh;font-weight:700;margin-top:.2vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .layers{height:.9vh;border-radius:99px;background:var(--panel2);overflow:hidden}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:.8vmin .8vw}
+  .kv div{background:var(--panel2);border-radius:1vmin;padding:.8vmin .8vw;min-width:0}
+  .kv .l{font-size:1.3vmin;color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+  .kv .v{font-size:2.1vmin;font-weight:700;margin-top:.2vmin;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .layers{height:.9vmin;border-radius:99px;background:var(--panel2);overflow:hidden}
   .layers div{height:100%;width:0;background:linear-gradient(90deg,var(--k2b),var(--k2));transition:width .8s}
 
   /* ---------- omni (compact) ---------- */
-  .omni .cam{flex:0 0 auto;aspect-ratio:16/10;max-height:31vh}
-  .cam img.othumb{inset:auto;right:.6vw;bottom:.6vh;width:30%;height:44%;z-index:2;
-    background:#07090dd9;border:1px solid var(--line);border-radius:.9vh;padding:.4vh}
-  .cam .otag{position:absolute;right:.6vw;bottom:calc(44% + 1.1vh);z-index:2;font-size:1.1vh;
-    color:var(--dim);background:#07090dd9;padding:.15vh .5vw;border-radius:99px}
-  .obody{padding:.9vh .9vw;display:flex;flex-direction:column;gap:.9vh;min-height:0;overflow:hidden}
-  .otitle{font-size:1.9vh;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .osub{font-size:1.35vh;color:var(--dim);margin-top:.2vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .obar{height:.7vh;border-radius:99px;background:var(--panel2);overflow:hidden}
+  .omni .cam{flex:0 0 auto;aspect-ratio:16/10;max-height:31vmin}
+  .cam img.othumb{inset:auto;right:.6vw;bottom:.6vmin;width:30%;height:44%;z-index:2;
+    background:#07090dd9;border:1px solid var(--line);border-radius:.9vmin;padding:.4vmin}
+  .cam .otag{position:absolute;right:.6vw;bottom:calc(44% + 1.1vmin);z-index:2;font-size:1.1vmin;
+    color:var(--dim);background:#07090dd9;padding:.15vmin .5vw;border-radius:99px}
+  .obody{padding:.9vmin .9vw;display:flex;flex-direction:column;gap:.9vmin;min-height:0;overflow:hidden}
+  .otitle{font-size:1.9vmin;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .osub{font-size:1.35vmin;color:var(--dim);margin-top:.2vmin;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .obar{height:.7vmin;border-radius:99px;background:var(--panel2);overflow:hidden}
   .obar div{height:100%;width:0;background:var(--omni);transition:width .8s}
-  .sec{font-size:1.2vh;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600;
+  .sec{font-size:1.2vmin;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600;
     display:flex;justify-content:space-between}
-  .ofields{display:grid;grid-template-columns:1fr 1fr;gap:.6vh .6vw}
-  .ofields .row{background:var(--panel2);border-radius:.9vh;padding:.55vh .7vw;min-width:0}
-  .ofields .row span{display:block;font-size:1.15vh;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-  .ofields .row b{display:block;font-size:1.65vh;font-weight:650;margin-top:.15vh;
+  .ofields{display:grid;grid-template-columns:1fr 1fr;gap:.6vmin .6vw}
+  .ofields .row{background:var(--panel2);border-radius:.9vmin;padding:.55vmin .7vw;min-width:0}
+  .ofields .row span{display:block;font-size:1.15vmin;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .ofields .row b{display:block;font-size:1.65vmin;font-weight:650;margin-top:.15vmin;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* ---------- bottom strip ---------- */
   /* Temperatures with Filament underneath; Fans and Speed span both rows */
-  .strip{display:grid;grid-template-columns:2fr 1.2fr .8fr;column-gap:1.2vw;row-gap:1vh;
+  .strip{display:grid;grid-template-columns:2fr 1.2fr .8fr;column-gap:1.2vw;row-gap:1vmin;
     grid-template-areas:"temp fans speed" "fil fans speed"}
   .g-temp{grid-area:temp} .g-fil{grid-area:fil} .g-fans{grid-area:fans} .g-speed{grid-area:speed}
   .g-fans .row3{flex:1;align-items:center}
-  .g-fans .fan{flex-direction:column;text-align:center;gap:.8vh}
-  .g-fans .fanico{width:7.5vh;height:7.5vh}
-  .g-fans .fv{font-size:2.4vh}
-  .g-speed .mode{font-size:3vh;margin-top:auto}
-  .g-speed .led{margin-top:.8vh;margin-bottom:auto}
-  .group{background:var(--panel);border:1px solid var(--line);border-radius:1.6vh;padding:1vh 1vw;
-    display:flex;flex-direction:column;gap:.8vh;min-width:0}
-  .group h4{font-size:1.3vh;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .g-fans .fan{flex-direction:column;text-align:center;gap:.8vmin}
+  .g-fans .fanico{width:7.5vmin;height:7.5vmin}
+  .g-fans .fv{font-size:2.4vmin}
+  .g-speed .mode{font-size:3vmin;margin-top:auto}
+  .g-speed .led{margin-top:.8vmin;margin-bottom:auto}
+  .group{background:var(--panel);border:1px solid var(--line);border-radius:1.6vmin;padding:1vmin 1vw;
+    display:flex;flex-direction:column;gap:.8vmin;min-width:0}
+  .group h4{font-size:1.3vmin;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
   .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8vw}
 
-  .temp .cur{font-size:2.8vh;font-weight:800;line-height:1}
-  .temp .cur small{font-size:1.5vh;color:var(--dim);font-weight:600}
-  .temp .lab{font-size:1.3vh;color:var(--dim);margin-top:.3vh;display:flex;justify-content:space-between}
-  .tbar{height:.6vh;border-radius:99px;background:var(--panel2);margin-top:.6vh;overflow:hidden}
+  .temp .cur{font-size:2.8vmin;font-weight:800;line-height:1}
+  .temp .cur small{font-size:1.5vmin;color:var(--dim);font-weight:600}
+  .temp .lab{font-size:1.3vmin;color:var(--dim);margin-top:.3vmin;display:flex;justify-content:space-between}
+  .tbar{height:.6vmin;border-radius:99px;background:var(--panel2);margin-top:.6vmin;overflow:hidden}
   .tbar div{height:100%;width:0;border-radius:99px;transition:width .8s}
 
   .fan{display:flex;align-items:center;gap:.6vw}
-  .fanico{position:relative;width:5vh;height:5vh;flex:0 0 auto;display:block}
+  .fanico{position:relative;width:5vmin;height:5vmin;flex:0 0 auto;display:block}
   .fanico svg{position:absolute;inset:0;width:100%;height:100%}
   .fanico img{position:absolute;left:18%;top:18%;width:64%;height:64%;border-radius:50%}
-  .fan .fv{font-size:2vh;font-weight:750;line-height:1}
-  .fan .fl{font-size:1.3vh;color:var(--dim)}
+  .fan .fv{font-size:2vmin;font-weight:750;line-height:1}
+  .fan .fl{font-size:1.3vmin;color:var(--dim)}
 
-  .speed{display:flex;flex-direction:column;gap:.6vh}
-  .speed .mode{font-size:2.4vh;font-weight:800}
-  .speed .sub{font-size:1.4vh;color:var(--dim)}
-  .led{display:flex;align-items:center;gap:.5vw;font-size:1.5vh;color:var(--dim);margin-top:auto}
-  .led i{width:1.4vh;height:1.4vh;border-radius:50%;background:var(--faint)}
-  .led.on i{background:#ffe27a;box-shadow:0 0 1.2vh #ffe27a}
+  .speed{display:flex;flex-direction:column;gap:.6vmin}
+  .speed .mode{font-size:2.4vmin;font-weight:800}
+  .speed .sub{font-size:1.4vmin;color:var(--dim)}
+  .led{display:flex;align-items:center;gap:.5vw;font-size:1.5vmin;color:var(--dim);margin-top:auto}
+  .led i{width:1.4vmin;height:1.4vmin;border-radius:50%;background:var(--faint)}
+  .led.on i{background:#ffe27a;box-shadow:0 0 1.2vmin #ffe27a}
   .led.on{color:var(--text)}
 
   .spools{display:flex;gap:.8vw;align-items:flex-end;flex:1}
-  .spool{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4vh;min-width:0;
-    padding:.6vh 0;border-radius:1vh}
+  .spool{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4vmin;min-width:0;
+    padding:.6vmin 0;border-radius:1vmin}
   .spool.active{background:var(--panel2);outline:1px solid var(--k2)}
-  .spool .disc{width:4.6vh;height:4.6vh;border-radius:50%;position:relative;
-    box-shadow:inset 0 0 0 .5vh #0006, 0 0 0 1px #fff2}
+  .spool .disc{width:4.6vmin;height:4.6vmin;border-radius:50%;position:relative;
+    box-shadow:inset 0 0 0 .5vmin #0006, 0 0 0 1px #fff2}
   .spool .disc::after{content:"";position:absolute;inset:35%;border-radius:50%;background:var(--panel)}
   .spool .disc.empty{background:repeating-conic-gradient(var(--faint) 0 10deg,transparent 10deg 20deg)}
-  .spool .id{font-size:1.3vh;color:var(--dim);font-weight:700}
-  .spool .ty{font-size:1.5vh;font-weight:650}
-  .muted{color:var(--dim);font-size:1.5vh}
+  .spool .id{font-size:1.3vmin;color:var(--dim);font-weight:700}
+  .spool .ty{font-size:1.5vmin;font-weight:650}
+  .muted{color:var(--dim);font-size:1.5vmin}
   .hidden{display:none!important}
+
+  /* ---------- portrait screens (e.g. the Tempo display) ---------- */
+  @media (orientation: portrait){
+    body{padding:1.6vmin 2vmin;gap:1.6vmin}
+    .k2body{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) auto;padding:0 2vmin 2vmin}
+    .k2body .bigprev{border-radius:1.4vmin}
+    .ring{width:22vmin;height:22vmin}
+    .ring .val b{font-size:5.4vmin}
+    .fname{font-size:3vmin}
+    .kv .v{font-size:3vmin} .kv .l{font-size:1.7vmin}
+    .strip{grid-template-columns:1fr 1fr;column-gap:2vmin;row-gap:1.6vmin;
+      grid-template-areas:"temp temp" "fil fil" "fans speed"}
+    .temp .cur{font-size:4vmin}
+    .g-fans .fanico{width:10vmin;height:10vmin}
+    .spool .disc{width:7vmin;height:7vmin}
+    .spool .ty{font-size:2.2vmin} .spool .id{font-size:1.8vmin}
+    .group h4{font-size:1.8vmin}
+  }
 </style>
 </head>
 <body>
 <div class="top">
   <div class="logo">Print<b>Deck</b></div>
   <span class="chip" id="k2-chip"><i></i>K2 connecting…</span>
-  <span class="chip" id="omni-chip"><i></i>Omni connecting…</span>
   <div class="spacer"></div>
   <div><div class="clock num" id="clock">--:--</div><div class="date" id="date"></div></div>
 </div>
@@ -183,13 +200,13 @@
           </div>
           <div class="herotxt">
             <div class="fname" id="fname">Nothing printing</div>
-            <div class="muted" id="hero-sub" style="margin-top:.6vh"></div>
+            <div class="muted" id="hero-sub" style="margin-top:.6vmin"></div>
           </div>
         </div>
         <div>
           <div class="muted num" id="layer-txt" style="display:flex;justify-content:space-between">
             <span>Layer —</span><span></span></div>
-          <div class="layers" style="margin-top:.5vh"><div id="layer-bar"></div></div>
+          <div class="layers" style="margin-top:.5vmin"><div id="layer-bar"></div></div>
         </div>
         <div class="kv">
           <div><div class="l">Time left</div><div class="v num" id="left">—</div></div>
@@ -201,24 +218,6 @@
     </div>
   </section>
 
-  <!-- Omni -->
-  <section class="panel omni">
-    <div class="ptitle"><strong id="omni-name">xTool O1 Omni</strong><span class="chip" id="omni-state">—</span></div>
-    <div class="cam">
-      <div class="msg" id="omni-msg">Connecting…</div>
-      <img id="omni-img" class="hidden" alt="">
-      <span class="otag hidden" id="omni-tag">Job preview</span>
-      <img id="omni-thumb" class="othumb hidden" alt="">
-    </div>
-    <div class="obody">
-      <div>
-        <div class="otitle" id="omni-title">—</div>
-        <div class="osub" id="omni-sub"></div>
-      </div>
-      <div class="obar hidden" id="omni-barwrap"><div id="omni-bar"></div></div>
-      <div class="ofields" id="omni-fields"></div>
-    </div>
-  </section>
 </main>
 
 <!-- bottom strip -->
@@ -341,7 +340,7 @@ function renderK2(k2, cfg){
   const pct = idle ? 0 : done ? 100 : Math.max(0, Math.min(100, num(r.printProgress) ?? 0));
   $("ring").style.strokeDashoffset = 276.5 * (1 - pct/100);
   $("pct").textContent = idle ? "Idle" : pct.toFixed(0) + "%";
-  $("pct").style.fontSize = idle ? "3.4vh" : "";
+  $("pct").style.fontSize = idle ? "3.4vmin" : "";
   $("ring-sub").textContent = idle ? (k2.connected ? "ready" : "offline") : done ? "done" : st[0].toLowerCase();
   const file = (r.printFileName || "").split("/").pop();
   $("fname").textContent = idle ? (k2.connected ? "Idle — ready to print" : "Printer offline")
@@ -397,57 +396,14 @@ function renderK2(k2, cfg){
     </div>`).join(""));
 }
 
-function renderOmni(o){
-  const s = o.status || {}, chip = $("omni-chip");
-  const label = !o.bridge ? "waiting for Mac" : !o.connected ? "bridge offline" : (s.state || "online");
-  const cls = !o.bridge ? "" : !o.connected ? "bad" : ({good:"omni", warn:"warn", bad:"bad"}[s.state_color] || "omni");
-  chip.className = "chip " + cls; chip.innerHTML = `<i></i>Omni · ${esc(label)}`;
-  $("omni-state").className = "chip " + cls; $("omni-state").textContent = label;
-  if (s.device_name) $("omni-name").textContent = s.device_name;
-  $("omni-title").textContent = o.connected ? (s.title || "—") : "Not connected";
-  $("omni-sub").textContent = o.connected ? (s.subtitle || "") : "Start PrintDeck Bridge on your Mac";
-  const p = num(s.progress);
-  $("omni-barwrap").classList.toggle("hidden", p === null);
-  $("omni-bar").style.width = (p ?? 0) + "%";
-
-  // Main picture: live capture (if on) > job preview > bed scan. Corner: the other one.
-  const live = o.connected && s.stream ? `${o.bridge}/stream.mjpg` : null;
-  const prev = o.connected && s.thumb ? o.bridge + s.thumb : null;
-  const scan = o.connected && s.image ? o.bridge + s.image : null;
-  const want = live || prev || scan;
-  const th = live ? prev : (prev && scan ? scan : null);
-  $("omni-tag").textContent = live ? "Job preview" : "Bed scan";
-  if (th !== omniThumb){
-    omniThumb = th;
-    const t = $("omni-thumb");
-    if (th){ t.src = th; t.classList.remove("hidden"); $("omni-tag").classList.remove("hidden"); }
-    else { t.removeAttribute("src"); t.classList.add("hidden"); $("omni-tag").classList.add("hidden"); }
-  }
-  if (want !== omniStream){
-    omniStream = want;
-    const img = $("omni-img");
-    if (want){ img.src = want; img.classList.remove("hidden"); $("omni-msg").classList.add("hidden"); }
-    else { img.removeAttribute("src"); img.classList.add("hidden"); $("omni-msg").classList.remove("hidden");
-      $("omni-msg").textContent = o.connected ? (s.subtitle || "No picture from the Mac yet") : "Start PrintDeck Bridge on your Mac"; }
-  }
-  setHTML("omni-fields", (o.connected ? (s.fields || []).filter(([l]) => !["Bridge","Device"].includes(l)) : []).map(([l, v]) =>
-    `<div class="row"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join(""));
-}
-
 async function tick(){
   try{
     const st = await (await fetch("/api/state", {cache:"no-store"})).json();
     if (bootId && st.boot_id !== bootId) return location.reload();   // auto-updated -> reload
     bootId = st.boot_id;
     renderK2(st.k2, st.config);
-    renderOmni(st.omni);
   }catch(e){ $("k2-chip").className = "chip bad"; $("k2-chip").innerHTML = "<i></i>PrintDeck server down"; }
 }
-$("omni-img").onerror = () => {
-  $("omni-img").classList.add("hidden");
-  $("omni-msg").textContent = "Omni feed reconnecting…"; $("omni-msg").classList.remove("hidden");
-  setTimeout(() => { omniStream = null; }, 5000);
-};
 function clock(){ const d = new Date();
   $("clock").textContent = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
   $("date").textContent = d.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"}); }

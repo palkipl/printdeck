@@ -1,4 +1,5 @@
 {
+  "rotate": 90,
   "k2_ip": "",
   "k2_ws_port": 9999,
   "camera_mode": "webrtc",

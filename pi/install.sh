@@ -24,11 +24,16 @@ else
   echo "-> Keeping your existing config.json"
 fi
 K2IP="$(python3 -c "import json;print(json.load(open('$DIR/config.json'))['k2_ip'])")"
+# Screen rotation: 0 = landscape, 90 / 270 = portrait (turned one way or the other)
+ROT="$(python3 -c "import json;print(int(json.load(open('$DIR/config.json')).get('rotate',90)))" 2>/dev/null || echo 90)"
+case "$ROT" in 0|90|180|270) ;; *) ROT=90 ;; esac
+WALL="$DIR/branding/wallpaper.png"
+[ "$ROT" = 90 ] || [ "$ROT" = 270 ] && WALL="$DIR/branding/wallpaper_portrait.png"
 
 # ---------- packages (also checked on auto-update, installs only what's missing) ----------
 PKGS="python3-aiohttp curl python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
       gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav"
-[ -d /etc/xdg/labwc ] && PKGS="$PKGS swaybg"   # instant PrintDeck wallpaper at login
+[ -d /etc/xdg/labwc ] && PKGS="$PKGS swaybg wlr-randr"   # instant wallpaper + screen rotation at login
 MISSING=""
 for p in $PKGS; do dpkg -s "$p" >/dev/null 2>&1 || MISSING="$MISSING $p"; done
 if [ -n "$MISSING" ]; then
@@ -111,12 +116,19 @@ if [ -d /etc/xdg/labwc ]; then
     [ -f "$SYS.printdeck-orig" ] || $SUDO cp "$SYS" "$SYS.printdeck-orig"
     {
       echo "# --- PrintDeck (managed by ~/printdeck/install.sh; original: $SYS.printdeck-orig) ---"
-      echo "command -v swaybg >/dev/null && swaybg -c '#07090d' -i '$DIR/branding/wallpaper.png' -m fit >/dev/null 2>&1 &"
+      echo "for o in \$(wlr-randr 2>/dev/null | awk '/^[^ ]/{print \$1}'); do wlr-randr --output \$o --transform $( [ "$ROT" = 0 ] && echo normal || echo "$ROT" ); done"
+      echo "command -v swaybg >/dev/null && swaybg -c '#07090d' -i '$WALL' -m fit >/dev/null 2>&1 &"
       echo "'$DIR/kiosk.sh' >/dev/null 2>&1 &"
       echo "# --- desktop + taskbar, delayed so they never flash before PrintDeck ---"
       awk '/pcmanfm|wf-panel-pi/ { sub(/[ \t]*&[ \t]*$/, ""); print "(sleep 25; " $0 ") &"; next } { print }' "$SYS.printdeck-orig"
     } | $SUDO tee "$SYS.new" >/dev/null && $SUDO mv "$SYS.new" "$SYS"
   fi
+  # kanshi applies saved screen layouts at login; give it ours so it keeps the rotation
+  mkdir -p "$HOME/.config/kanshi"
+  [ -f "$HOME/.config/kanshi/config" ] && [ ! -f "$HOME/.config/kanshi/config.printdeck-orig" ] && \
+    cp "$HOME/.config/kanshi/config" "$HOME/.config/kanshi/config.printdeck-orig"
+  printf 'profile printdeck {\n  output * enable transform %s\n}\n' "$( [ "$ROT" = 0 ] && echo normal || echo "$ROT" )" \
+    > "$HOME/.config/kanshi/config"
   # Old setups launched PrintDeck from the user autostart file - remove that so it doesn't start twice
   if [ -f "$HOME/.config/labwc/autostart" ]; then
     sed -i "\#$DIR/kiosk.sh#d" "$HOME/.config/labwc/autostart"
@@ -132,6 +144,10 @@ brand_boot() {
   local SRC="$DIR/branding/plymouth" DST=/usr/share/plymouth/themes/printdeck
   if command -v plymouth-set-default-theme >/dev/null; then
     local NEW OLD CUR
+    local STAGE; STAGE="$(mktemp -d)"
+    cp "$SRC"/* "$STAGE"/
+    sed -i "s/__ROT__/$( [ "$ROT" = 180 ] && echo 0 || echo "$ROT" )/" "$STAGE/printdeck.script"
+    SRC="$STAGE"
     NEW="$(cat "$SRC"/* | md5sum | cut -d' ' -f1)"
     OLD="$(cat "$DST"/* 2>/dev/null | md5sum | cut -d' ' -f1)"
     CUR="$(plymouth-set-default-theme 2>/dev/null)"
@@ -140,6 +156,7 @@ brand_boot() {
       $SUDO mkdir -p "$DST"
       $SUDO cp "$SRC"/* "$DST"/
       $SUDO plymouth-set-default-theme -R printdeck
+      rm -rf "$STAGE"
     fi
   else
     echo "   (plymouth not installed - skipping boot screen)"
