@@ -25,8 +25,8 @@ else
 fi
 K2IP="$(python3 -c "import json;print(json.load(open('$DIR/config.json'))['k2_ip'])")"
 # Screen rotation: 0 = landscape, 90 / 270 = portrait (turned one way or the other)
-ROT="$(python3 -c "import json;print(int(json.load(open('$DIR/config.json')).get('rotate',90)))" 2>/dev/null || echo 90)"
-case "$ROT" in 0|90|180|270) ;; *) ROT=90 ;; esac
+ROT="$(python3 -c "import json;print(int(json.load(open('$DIR/config.json')).get('rotate',270)))" 2>/dev/null || echo 270)"
+case "$ROT" in 0|90|180|270) ;; *) ROT=270 ;; esac
 # The Pi's screen stays landscape; PrintDeck draws its pictures and pages already turned.
 WALL="$DIR/branding/wallpaper.png"
 [ "$ROT" = 90 ] && WALL="$DIR/branding/wallpaper_r90.png"

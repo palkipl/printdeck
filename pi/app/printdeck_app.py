@@ -21,9 +21,9 @@ def _rotate():
     try:
         import json
         with open(os.path.join(DIR, "config.json")) as f:
-            return int(json.load(f).get("rotate", 90))
+            return int(json.load(f).get("rotate", 270))
     except Exception:
-        return 90
+        return 270
 ROT = _rotate()
 # The screen itself stays landscape; pages and background are drawn already turned.
 WALLPAPER = os.path.join(DIR, "branding",
